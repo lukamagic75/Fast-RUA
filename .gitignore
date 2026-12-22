@@ -1,0 +1,33 @@
+# 本机环境与缓存
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# 交接原件、现场采集与运行记录
+*.zip
+*.zip.sha256
+*.log
+*.jsonl
+*.npy
+*.npz
+*.png
+*.jpg
+*.jpeg
+logs/
+poses/
+data/
+datasets/
+holdout_dev.json
+RUA_FINAL_SEAL.json
+WIN_T005_*.md*
+active.lock
+
+# 本地配方与凭据
+recipe.json
+*.host
+.env
+.env.*
+*.pem
+*.key
