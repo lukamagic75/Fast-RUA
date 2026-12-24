@@ -46,7 +46,7 @@ def ssh_args():
     local_file(key,HOST_SHA)
     ssh=Path(os.environ['SystemRoot'])/'System32/OpenSSH/ssh.exe'
     args=[str(ssh),"-T"]
-    for option in ("BatchMode=yes","StrictHostKeyChecking=yes","UpdateHostKeys=no","ConnectionAttempts=1","HostKeyAlgorithms=ssh-ed25519","UserKnownHostsFile="+key.as_posix(),"GlobalKnownHostsFile=none","ProxyJump=none","ProxyCommand=none","ClearAllForwardings=yes","ForwardAgent=no","ControlMaster=no","ControlPath=none","ConnectTimeout=8","HostName=<REDACTED_HOST>","User=<REDACTED_USER>"):
+    for option in ("BatchMode=yes","StrictHostKeyChecking=yes","UpdateHostKeys=no","ConnectionAttempts=1","HostKeyAlgorithms=ssh-ed25519","UserKnownHostsFile="+key.as_posix(),"GlobalKnownHostsFile=none","ProxyJump=none","ProxyCommand=none","ClearAllForwardings=yes","ForwardAgent=no","ControlMaster=no","ControlPath=none","ConnectTimeout=8","HostName="+os.environ.get("SPARK_SSH_HOST","<SPARK_SSH_HOST>"),"User="+os.environ.get("SPARK_SSH_USER","<SPARK_SSH_USER>")):
         args+=["-o",option]
     return args+["-p","22","spark"]
 def listener(raw):

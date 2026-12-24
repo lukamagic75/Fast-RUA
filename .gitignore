@@ -1,33 +1,55 @@
-# 本机环境与缓存
-.DS_Store
+# Python
 __pycache__/
 *.py[cod]
-.venv/
+*.pyo
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
 
-# 交接原件、现场采集与运行记录
-*.zip
-*.zip.sha256
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets, local configs, and keys
+.env
+.env.*
+!.env.example
+*.local.json
+*.pem
+*.key
+*.host
+id_ed25519*
+id_rsa*
+
+# Runtime artifacts, logs, datasets, media, and model weights
+runs/
+logs/
+outputs/
+models/
+tmp/
 *.log
 *.jsonl
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
 *.npy
 *.npz
 *.png
 *.jpg
 *.jpeg
-logs/
-poses/
-data/
-datasets/
-holdout_dev.json
-RUA_FINAL_SEAL.json
-WIN_T005_*.md*
-active.lock
-
-# 本地配方与凭据
-recipe.json
-*.host
-.env
-.env.*
-*.pem
-*.key
+*.mp4
+*.avi
+*.mov
+*.pdf
+*.html

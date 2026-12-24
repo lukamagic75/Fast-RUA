@@ -19,6 +19,6 @@
 - 原始 ZIP 的 SHA256 为 `932953fc9128e937ca6a93ae11eb3e31b3e84d879d7e2cf93f000a9e09d7f193`。
 - 入口 `run_rua_p1_p4.py` 的 SHA256 为 `b3db9708e47675cb7d4397d76ef88c88a6be6c5f0458452b3fb873dce5f6a721`。两份测试源码也保留原始字节。
 - Mac 已核对 ZIP、现场报告、包内 14 项摘要及指定入口哈希。对 13 个 Python 文件逐个编译检查，未执行现场入口、设备代码或回放测试。
-- 本目录仅供归档审阅。为去除内网地址和 SSH 用户名，`dump_pose.py`、`lib/live_io.py`、`vision_link.py` 各有一行脱敏。入口保留对原始 `vision_link.py` 的哈希校验，脱敏副本无法通过该项校验。请勿放宽校验或直接部署。
-- 此处的 `SHA256SUMS.txt` 仅覆盖本目录的 13 个 Python 文件和本说明。在本目录用 `shasum -a 256 -c SHA256SUMS.txt` 可离线复核。
+- 本目录仅供公开归档与代码审阅。为去除内网地址和 SSH 用户名，`dump_pose.py`、`lib/live_io.py`、`vision_link.py` 已改为通过环境变量读取（`FR3C_HOST`、`SPARK_SSH_HOST`、`SPARK_SSH_USER`），并补齐了 `lib/vision/` 下的 4 个 RUA1 协议/采集模块（`packet.py`、`contract.py`、`check_rua.py`、`capture_win.py`）。入口保留对原始未脱敏 `vision_link.py` 的哈希校验，脱敏副本无法直接通过该项校验。请勿放宽校验或未经核验直接部署。
+- 此处的 `SHA256SUMS.txt` 覆盖本目录的脱敏源码与本说明。在本目录执行 `shasum -a 256 -c SHA256SUMS.txt` 可离线复核文件完整性。
 - 原始封箱清单和报告单独留存。提交范围不含原图、现场日志、配方、外部驱动和现场回放依赖。完整回放依赖 Windows 环境与包外文件。

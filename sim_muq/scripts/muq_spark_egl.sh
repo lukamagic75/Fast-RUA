@@ -1,0 +1,13 @@
+export MUJOCO_GL=egl
+export PYOPENGL_PLATFORM=egl
+export MUJOCO_EGL_DEVICE_ID=0
+export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+export WORK_DIR="${WORK_DIR:-${FAST_RUA_ROOT:-$(pwd)}}"
+export TMPDIR="${TMPDIR:-$WORK_DIR/tmp}"
+export PYTHONPATH="${PYTHONPATH:-$WORK_DIR/Fast-RUA/harness/src}"
+export NO_PROXY=localhost,127.0.0.1
+export no_proxy=localhost,127.0.0.1
+export ALLOW_MOTION=0

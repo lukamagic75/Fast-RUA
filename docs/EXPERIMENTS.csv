@@ -1,0 +1,13 @@
+round_id,project,base_ckpt,changed_var,dual_score,single_wrist_score,max_r_env_mm,failure_pair,KEEP/DROP
+B-1211-S,Fast-RUA,scripted,MuQSession_selftest_s1,NA,P1:1/1,0.0000,none,KEEP
+B-1211-9,Fast-RUA,Fast-RUA-9B-SFT,baseline_diag,NA,2/5,2.0756,P2s1+P3s1+P4s1,KEEP
+B-1211-4,Fast-RUA,Fast-RUA-4B-SFT,checkpoint_only_history,NA,1/5,2.2759,P1s1+P2s1+P3s1+P4s1,DROP
+B-1213-A,Fast-RUA,Fast-RUA-9B-SFT,prompt_waypoint_revision,NA,1/3(P2s1+P3s1+P4s1),1.0887,P3s1+P4s1,DROP
+B-1213-B,Fast-RUA,Fast-RUA-9B-SFT,prompt_home_bounds,NA,2/2(P3s2+P4s2),1.3257,none,KEEP
+B-00,Fast-RUA,scripted,Dell_CPU_to_Spark_GB10_EGL,NA,4/4(s1),1.3145,none,KEEP
+B-01,Fast-RUA,Fast-RUA-9B-SFT,Spark_local_dev_001-005,NA,11/20|P1=4/5@54.3288mm/0.559620rad/1.1708mm|P2=3/5@269.1792mm/0.337680rad/2.4288mm|P3=1/5@247.0438mm/2.210860rad/2.0890mm|P4=3/5@169.1714mm/0.960060rad/0.9545mm,2.4288,P1s2(起提滑脱)+P2s2(转运滑脱与物体穿透)+P2s3(误认底盘连续受阻)+P3s1(改抓点后滑脱)+P3s3(抓点偏移滑脱)+P3s4(释放后工位外侧翻)+P3s5(悬停复测覆盖抓点)+P4s2(偏抓侧翻滑脱)+P4s5(偏抓侧翻滑脱),DROP
+B-01a,Fast-RUA,Fast-RUA-9B-SFT,P3_lock_home_pick_tuple,NA,2/5|P3=2/5@156.2168mm/1.348920rad/2.1025mm,2.1025,P3s2(放置偏移和偏转)+P3s3(固定抓点后仍滑脱受阻)+P3s4(起提滑脱与退让受阻),DROP
+B-03-C,Fast-RUA+π0.5,D435i_<D435I_SERIAL>,live_640x480_align_depth_to_color,NA,NA,NA,base_validation_pending,KEEP
+B-03-P,Fast-RUA,SAM3,prompt_text_to_manual_point_same_3_RGB,NA,NA,NA,text_top1_missed_3of3,KEEP
+B-03-V,Fast-RUA,Fast-RUA-9B-SFT,manual_to_VLM_pixel_no_tools,NA,NA,NA,invalid_JSON_3of3,DROP
+B-03-V2,Fast-RUA,Fast-RUA-9B-SFT,native_grid_python_pixel_interface,NA,"static2D=3/3|camXYZ=1/3|meanIoU_B03P=0.990529|frame_00 uv=(380,210) score=0.8125 IoU=0.991967 xyz_m=NA|frame_01 uv=(375,210) score=0.6992 IoU=0.989445 xyz_m=NA|frame_02 uv=(375,240) score=0.8906 IoU=0.990174 xyz_m=(0.0206,-0.0048,0.3130)",NA,frame_00+frame_01:aligned_Z16_no_depth_5x5,KEEP

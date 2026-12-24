@@ -1,0 +1,225 @@
+--- a/run_rua_p1_p4.py
++++ b/run_rua_p1_p4.py
+@@ -52,6 +52,10 @@
+ MAX_IK_DELTA_DEG = 30.0
+ TOOL_Z_LIMIT = -0.9
+ DEFAULT_SPEED = 15.0  # MoveJ 速度按现场 SDK 使用 XML-RPC double
++SETTLE_S, AIR_SETTLE_S = 0.5, 0.1
++AIR_SUFFIXES = frozenset(("pos1", "pos1_shifted", "q_pre", "q_lift", "pos2_above", "pos3"))
++WARMUP_FRAMES, MIN_WARMUP_FRAMES, LEGACY_WARMUP_FRAMES = 15, 8, 30
++DARK_LUMA = 10
+ STOP_TIMEOUT_S = 1.0
+ OPEN_HALL = 20
+ FRAME_TTL_S = 120.0
+@@ -66,7 +70,7 @@
+     "640x480 original pixels, u right, v down. Use one robot.find call or stuck."
+ )
+ MAX_CAPTURES = 2
+-TASKS = {"p1": "AGV 飞机 → 雕刻机及托盘归中", "p2": "AGV 托盘 → 传送带",
++TASKS = {"p1": "AGV 飞机 → 雕刻机", "p2": "AGV 托盘 → 传送带",
+          "p3": "雕刻机飞机 → 装配位", "p4": "装配位飞机 → 传送带"}
+ LOG = logging.getLogger("rua")
+ Row = dict[str, Any]
+@@ -134,6 +138,8 @@
+ def _options(argv: list[str] | None) -> argparse.Namespace:
+     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+     parser.add_argument("--only", choices=TASKS, help="仅执行所选工序")
++    parser.add_argument("--legacy-path", action="store_true", help="恢复 19:50 停靠顺序及全程 0.5 秒停稳")
++    parser.add_argument("--warmup-frames", type=int, help="相机预热帧数，精简默认 15，原路线默认 30，最少 8")
+     parser.add_argument("--speed", type=float, default=DEFAULT_SPEED, help="关节速度百分比，默认 15")
+     parser.add_argument("--tray-hall", type=int, default=250, help="仅 P2 托盘的保护 Hall 位置，非力值")
+     parser.add_argument("--return-agv", action="store_true", help="仅从传送带撤离位经初始位回 AGV 观察位，无手部或视觉连接")
+@@ -155,10 +161,14 @@
+                 and tokens[i+1].startswith("-") and "," in tokens[i+1]):
+             tokens[i:i+2] = [tokens[i] + "=" + tokens[i+1]]
+     args = parser.parse_args(tokens)
+-    if args.return_agv and (args.only or args.preview_only or args.pause_at_p2_grasp or
+-                            args.tray_hall != 250 or any(args.p2_dxyz) or any((args.dx,args.dy,args.dz))
+-                            or args.tool_offset or any(getattr(args, "offset_" + k) for k in TOOL_GRIP_OFFSET_MM)):
++    # 检查显式选项，避免把用户传入的默认值（如 15 帧）当成未传。
++    if args.return_agv and any(token.partition("=")[0] not in ("--return-agv", "--speed")
++                               for token in tokens if token.startswith("--")):
+         parser.error("--return-agv 只能单独使用或与 --speed 同用")
++    if args.warmup_frames is None:
++        args.warmup_frames = LEGACY_WARMUP_FRAMES if args.legacy_path else WARMUP_FRAMES
++    if args.warmup_frames < MIN_WARMUP_FRAMES:
++        parser.error("--warmup-frames 至少为 8")
+     if not 200 <= args.tray_hall <= 500:
+         parser.error("--tray-hall 范围为 200–500")
+     if args.pause_at_p2_grasp and (args.only != "p2" or args.preview_only):
+@@ -219,7 +229,7 @@
+     stack.callback(sys.path.remove, str(BASE))
+     b = importlib.import_module("robot_transfer_final")
+     _need(Path(b.__file__).resolve() == BASE / "robot_transfer_final.py", "B 目录不符")
+-    cfg["motion"].update(joint_speed_percent=float(args.speed), linear_speed_percent=float(args.speed), settle_s=0.5)
++    cfg["motion"].update(joint_speed_percent=float(args.speed), linear_speed_percent=float(args.speed), settle_s=SETTLE_S)
+     b.validate_config(cfg)
+     views = dict(cfg["observation"])
+     if args.only in (None, "p1", "p2"):
+@@ -336,11 +346,21 @@
+         raise RuntimeError("未收到连续稳定的三指目标反馈，不重发")
+ 
+ 
++def _settle_seconds(label: str, legacy_path: bool) -> float:
++    """只缩短明确列出的空中过渡点，未知点仍使用完整等待。"""
++    air = label == "initial_pose" or label.rsplit(".", 1)[-1] in AIR_SUFFIXES
++    return AIR_SETTLE_S if air and not legacy_path else SETTLE_S
++
++
+ class _Station:
+     """将现场 954 字节反馈供给 B.CheckedRobot，独立监听阻塞 MoveJ 期间的报警。"""
+ 
+     def __init__(self, b: Any, cfg: Row, folder: Path) -> None:
+         self.b, self.cfg, self.folder = b, cfg, folder
++        self.legacy_path = False
++        self.run_tasks: tuple[str, ...] = ()
++        self.p4_follows = False
++        self.warmup_frames = WARMUP_FRAMES
+         self.SDK_state, self.reconnect_flag = True, False
+         self.robot_state_pkg: Any = None
+         self.done = threading.Event()
+@@ -582,11 +602,17 @@
+         LOG.info("已通过 B 初始化，启动阶段未下发复位、清错或手指运动指令")
+ 
+     def move(self, label: str, q: Vec) -> Row:
+-        """沿用原到位双帧判断和 0.5 秒等待，再轮询停稳。"""
++        """保留 B 的双帧到位和停稳轮询，单次运动使用独立的等待配置。"""
+         self.check()
+         self.audit_label = label
+-        LOG.info("MoveJ %s %s", label, q)
+-        self.arm.move_j(q)
++        settle_s = _settle_seconds(label, self.legacy_path)
++        LOG.info("MoveJ %s %s，settle_s=%.1f", label, q, settle_s)
++        original = self.arm.motion
++        try:
++            self.arm.motion = dict(original, settle_s=settle_s)
++            self.arm.move_j(q)
++        finally:
++            self.arm.motion = original
+         state = self.arm.require_idle()
+         LOG.info("%s 已停稳，TCP %s", label, state["tcp"])
+         return state
+@@ -626,7 +652,7 @@
+                  tcp[2]-start.tcp[2], tcp, speed)
+         self.arm.call("MoveL", q, tcp, 0, 0, speed, 0.0, 100.0, -1.0, 0, [0.0]*4, 0, 0, [0.0]*6)
+         self.arm.wait_target(tcp, joint=False)
+-        time.sleep(motion["settle_s"])
++        time.sleep(_settle_seconds(label, getattr(self, "legacy_path", False)))
+         self._verify_endpoint(end)
+ 
+     def fingers(self, command: str, target: int = 0) -> None:
+@@ -720,7 +746,7 @@
+         try:
+             scale = profile.get_device().first_depth_sensor().get_depth_scale()
+             align = rs.align(rs.stream.color)
+-            for _ in range(30):
++            for _ in range(s.warmup_frames):
+                 s.check()
+                 pipe.wait_for_frames(5000)
+             before = s.arm.require_idle()
+@@ -739,6 +765,9 @@
+         finally:
+             pipe.stop()
+     _need(rgb.shape == (480, 640, 3) and raw_z.shape == (480, 640) and raw_z.dtype == np.uint16, "帧格式异常")
++    luma = float(np.median(cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)))
++    LOG.info("相机预热 %d 帧，灰度中位数 %.1f/255", s.warmup_frames, luma)
++    _need(luma > DARK_LUMA, "腕图过暗，停止本次识别")
+     _need(rua.close(before["tcp"], after["tcp"], .3, .3)
+           and rua.dp.delta(before["joint"], after["joint"]) <= .05, "拍照期间机器人位姿变化")
+     k = np.array([[intr.fx, 0, intr.ppx], [0, intr.fy, intr.ppy], [0, 0, 1]])
+@@ -1141,7 +1170,10 @@
+     _need((task == "p2" and isinstance(plan, _TrayPlacement)) or
+           (task == "p3" and isinstance(plan, _Placement)) or
+           (task in ("p1", "p4") and plan is None), "工序与放置预检不符")
+-    s.move(place + ".pos1", dest["pos1"])
++    direct_entry = task == "p3" and not getattr(s, "legacy_path", False)
++    direct_exit = direct_entry and getattr(s, "p4_follows", False)
++    if not direct_entry:
++        s.move(place + ".pos1", dest["pos1"])
+     if isinstance(plan, _TrayPlacement):
+         s.move(place + ".q_pre", plan.pre.q)
+         s._verify_endpoint(plan.pre)
+@@ -1158,11 +1190,17 @@
+     else:
+         s.move(place + ".pos2", dest["pos2"])
+         s.fingers("release")
+-    retreat = "pos3" if task == "p3" else "pos1"
+-    s.move(place + "." + retreat, dest[retreat])
++    # 单站必须在垂直抬升并核验端点后，继续退至配方 pos3。
++    if not direct_exit:
++        retreat = "pos3" if task == "p3" else "pos1"
++        s.move(place + "." + retreat, dest[retreat])
+ 
+ 
+ def _pair(s: _Station, task: str, views: dict[str, Vec], args: argparse.Namespace) -> None:
++    s.legacy_path = args.legacy_path
++    s.p4_follows = (task == "p3" and args.only is None
++                    and getattr(s, "run_tasks", ()) == ("p1", "p2", "p3", "p4"))
++    s.warmup_frames = args.warmup_frames
+     keys = s.b.ACTION_SEQUENCE
+     index = 2 * tuple(TASKS).index(task)
+     pick, place = keys[index:index + 2]
+@@ -1183,6 +1221,9 @@
+     if (s.vision.dp.delta(obs["joint"], views[pick]) <= .05
+             and s.vision.close(obs["tcp"], s.fk(views[pick]), 1., 1.)):
+         LOG.info("已核对观察位关节和 TCP，跳过重复 MoveJ")
++        if not args.legacy_path:
++            time.sleep(SETTLE_S)
++            s.check()
+     else:
+         obs = s.move(pick + ".observation", views[pick])
+     top = s.b.vector(_surface(s, task, obs), 3, "本次目标顶面")
+@@ -1230,12 +1271,13 @@
+     if shifted:
+         s.move(pick + ".pos1_shifted", approach)
+         _check_lift(s)
+-    retreat = "pos3" if task == "p4" else "pos1"
+-    s.move(pick + "." + retreat, source[retreat])
++    if not shifted or args.legacy_path:
++        retreat = "pos3" if task == "p4" else "pos1"
++        s.move(pick + "." + retreat, source[retreat])
+     if not shifted:
+         _check_lift(s)
+     _place(s, task, place, dest, plan)
+-    if task == "p1":
++    if task == "p1" and args.legacy_path:
+         for name in ("pos1", "pos2"):
+             s.move("RECENTER." + name, op[s.b.RECENTER][name])
+     LOG.info("%s 程序段结束", task)
+@@ -1245,10 +1287,12 @@
+     with ExitStack() as devices:
+         try:
+             if args.return_agv:
++                s.legacy_path = True  # 独立回位流程始终沿用封箱节拍。
+                 s.connect(devices, preview=True)
+                 _return_agv(s, views)
+                 s.check()
+                 return
++            s.run_tasks = tasks
+             s.placements = _preflight(s, tasks, views, args)
+             # 仅使用 006 的图像和远端协议函数，不运行旧会话入口。
+             import pyrealsense2
+@@ -1292,6 +1336,12 @@
+         with ExitStack() as stack:
+             b, cfg, views = _setup(args, stack)
+             LOG.info("本次 %s，关节速度 %.1f%%，日志 %s", " → ".join(tasks) or "仅回 AGV 观察位", args.speed, path)
++            if not args.return_agv:
++                LOG.info("轨迹 %s，空中过渡 %.1f 秒，观察与抓放 %.1f 秒，预热 %d 帧",
++                         "19:50 原路线" if args.legacy_path else "精简路线",
++                         SETTLE_S if args.legacy_path else AIR_SETTLE_S, SETTLE_S, args.warmup_frames)
++                if "p1" in tasks and not args.preview_only:
++                    LOG.info("P1 放置后%s托盘归中", "执行" if args.legacy_path else "跳过")
+             for task in tasks:
+                 LOG.info("%s %s", task, TASKS[task])
+             LOG.info("实时视觉工具偏置 %s mm，飞机基座微调 %s mm，托盘基座微调 %s mm",
+--- a/review_p2.py
++++ b/review_p2.py
+@@ -15,7 +15,7 @@
+ from scipy.spatial.transform import Rotation
+ 
+ ROOT=Path(__file__).resolve().parent
+-SCRIPT_SHA="b3db9708e47675cb7d4397d76ef88c88a6be6c5f0458452b3fb873dce5f6a721"
++SCRIPT_SHA="3befa12943d03e1203cb54b5111f8e22b9cafb1d901d539dab4fd6c8d6d6761e"
+ RECIPE_SHA="5d3829cbff71d9f9ee92243587344788da15171b29ec373b5c90b8cc7905d9f6"
+ 
+ def need(yes, why):

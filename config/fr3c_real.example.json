@@ -1,0 +1,80 @@
+{
+  "schema": "fr3c_d435i_offline_v1",
+  "consumers": [
+    "Fast-RUA",
+    "pi0.5"
+  ],
+  "arm": "FR3C",
+  "hand": "DexHand021 S",
+  "ALLOW_MOTION": 0,
+  "allow_motion": false,
+  "motion_authorized": false,
+  "mode": "observation_only",
+  "control_rpc": null,
+  "cameras": [
+    {
+      "role": "wrist",
+      "camera_name": "wrist_rgb",
+      "model": "RealSense D435i",
+      "serial": "<D435I_SERIAL>",
+      "firmware": "5.16.0.1",
+      "aligned_depth": "align_depth_to_color",
+      "image_size": [
+        640,
+        480
+      ],
+      "fps": 30,
+      "color_format": "BGR8",
+      "depth_format": "Z16",
+      "K": [
+        [
+          605.094970703125,
+          0.0,
+          335.1526184082031
+        ],
+        [
+          0.0,
+          604.831787109375,
+          249.21046447753906
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "distortion": "distortion.inverse_brown_conrady",
+      "coeffs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "depth_scale_m": 0.0010000000474974513,
+      "translation_units": "meters",
+      "transform_name": "T_flange_cam",
+      "transform": null
+    }
+  ],
+  "transform_convention": "p_base = T_base_flange @ T_flange_cam @ p_color_optical",
+  "table_guard": {
+    "table_z_m": null,
+    "clearance_m": null,
+    "tool_radius_m": null
+  },
+  "safety_soft_limits": null,
+  "motion_speed_m_s": null,
+  "calibration_review": {
+    "status": "intrinsics_only",
+    "source_session_sha256": "a7d2985e304f416152a7d617c4253e0ce6e189bbf9d0ad8796532a94e94c3335",
+    "hand_eye_translation_mm": null,
+    "hand_eye_rotation_deg": null,
+    "to_world_base_error_mm": null,
+    "required_strict_less_than": {
+      "hand_eye_mm": 3.0,
+      "hand_eye_deg": 2.0,
+      "to_world_mm": 5.0
+    }
+  }
+}

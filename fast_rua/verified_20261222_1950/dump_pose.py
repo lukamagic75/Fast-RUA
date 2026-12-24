@@ -2,7 +2,7 @@
 import argparse, datetime as dt, hashlib, json, math, os, sys, time, uuid
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
-HOST="<REDACTED_HOST>"
+HOST=os.environ.get("FR3C_HOST","<FR3C_ROBOT_IP>")
 PROFILE="field_20261029_954"
 READER="669a95159b062e14f93a64ebcf2037f3f2c75f1f4222ec2a33669ff44884539f"
 LAYOUT="64aeb5cee8de23c9ef000f6a40551300ab788bc4711f867a8e592ef264a61a78"

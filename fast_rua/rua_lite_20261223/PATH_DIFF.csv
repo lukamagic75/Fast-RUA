@@ -1,0 +1,93 @@
+﻿起步,原序号,精简序号,指令类型,停靠点,处理,原停稳_s,精简停稳_s,保留目标及线协议参数相同,等待前到位帧数
+近起步,1,1,MoveJ,HMIRobotCatchAUVFromAGV.observation,保留,0.5,0.5,是,2
+近起步,2,2,MoveJ,HMIRobotCatchAUVFromAGV.pos1_shifted,保留,0.5,0.1,是,2
+近起步,3,3,MoveJ,HMIRobotCatchAUVFromAGV.ik_grasp,保留,0.5,0.5,是,2
+近起步,4,4,MoveJ,HMIRobotCatchAUVFromAGV.pos1_shifted,保留,0.5,0.1,是,2
+近起步,5,,MoveJ,HMIRobotCatchAUVFromAGV.pos1,删除,0.5,,,
+近起步,6,5,MoveJ,HMIRobotPutDownAUVIntoCurving.pos1,保留,0.5,0.1,是,2
+近起步,7,6,MoveJ,HMIRobotPutDownAUVIntoCurving.pos2,保留,0.5,0.5,是,2
+近起步,8,7,MoveJ,HMIRobotPutDownAUVIntoCurving.pos1,保留,0.5,0.1,是,2
+近起步,9,,MoveJ,RECENTER.pos1,删除,0.5,,,
+近起步,10,,MoveJ,RECENTER.pos2,删除,0.5,,,
+近起步,11,8,MoveJ,HMIRobotCatchTrayFromAGV.observation,保留,0.5,0.5,是,2
+近起步,12,9,MoveJ,HMIRobotCatchTrayFromAGV.pos1_shifted,保留,0.5,0.1,是,2
+近起步,13,10,MoveJ,HMIRobotCatchTrayFromAGV.ik_grasp,保留,0.5,0.5,是,2
+近起步,14,11,MoveJ,HMIRobotCatchTrayFromAGV.pos1_shifted,保留,0.5,0.1,是,2
+近起步,15,,MoveJ,HMIRobotCatchTrayFromAGV.pos1,删除,0.5,,,
+近起步,16,12,MoveJ,HMIRobotPutDownTrayIntoTransferband.pos1,保留,0.5,0.1,是,2
+近起步,17,13,MoveJ,HMIRobotPutDownTrayIntoTransferband.q_pre,保留,0.5,0.1,是,2
+近起步,18,14,MoveJ,HMIRobotPutDownTrayIntoTransferband.pos2,保留,0.5,0.5,是,2
+近起步,19,15,MoveJ,HMIRobotPutDownTrayIntoTransferband.q_lift,保留,0.5,0.1,是,2
+近起步,20,16,MoveJ,HMIRobotPutDownTrayIntoTransferband.pos1,保留,0.5,0.1,是,2
+近起步,21,17,MoveJ,HMIRobotCatchAUVFromCurving.observation,保留,0.5,0.5,是,2
+近起步,22,18,MoveJ,HMIRobotCatchAUVFromCurving.pos1,保留,0.5,0.1,是,2
+近起步,23,19,MoveJ,HMIRobotCatchAUVFromCurving.ik_grasp,保留,0.5,0.5,是,2
+近起步,24,20,MoveJ,HMIRobotCatchAUVFromCurving.pos1,保留,0.5,0.1,是,2
+近起步,25,,MoveJ,HMIRobotPutDownAUVIntoAssembly.pos1,删除,0.5,,,
+近起步,26,21,MoveJ,HMIRobotPutDownAUVIntoAssembly.pos2_above,保留,0.5,0.1,是,2
+近起步,27,22,MoveL,HMIRobotPutDownAUVIntoAssembly.pos2_place,保留,0.5,0.5,是,2
+近起步,28,23,MoveL,HMIRobotPutDownAUVIntoAssembly.pos2_above,保留,0.5,0.1,是,2
+近起步,29,,MoveJ,HMIRobotPutDownAUVIntoAssembly.pos3,删除,0.5,,,
+近起步,30,24,MoveJ,HMIRobotCatchAUVFromAssembly.observation,保留,0.5,0.5,是,2
+近起步,31,25,MoveJ,HMIRobotCatchAUVFromAssembly.pos1,保留,0.5,0.1,是,2
+近起步,32,26,MoveJ,HMIRobotCatchAUVFromAssembly.ik_grasp,保留,0.5,0.5,是,2
+近起步,33,27,MoveJ,HMIRobotCatchAUVFromAssembly.pos3,保留,0.5,0.1,是,2
+近起步,34,28,MoveJ,HMIRobotPutDownAUVIntoTransferband.pos1,保留,0.5,0.1,是,2
+近起步,35,29,MoveJ,HMIRobotPutDownAUVIntoTransferband.pos2,保留,0.5,0.5,是,2
+近起步,36,30,MoveJ,HMIRobotPutDownAUVIntoTransferband.pos1,保留,0.5,0.1,是,2
+经 initial_pose,1,1,MoveJ,initial_pose,保留,0.5,0.1,是,2
+经 initial_pose,2,2,MoveJ,HMIRobotCatchAUVFromAGV.observation,保留,0.5,0.5,是,2
+经 initial_pose,3,3,MoveJ,HMIRobotCatchAUVFromAGV.pos1_shifted,保留,0.5,0.1,是,2
+经 initial_pose,4,4,MoveJ,HMIRobotCatchAUVFromAGV.ik_grasp,保留,0.5,0.5,是,2
+经 initial_pose,5,5,MoveJ,HMIRobotCatchAUVFromAGV.pos1_shifted,保留,0.5,0.1,是,2
+经 initial_pose,6,,MoveJ,HMIRobotCatchAUVFromAGV.pos1,删除,0.5,,,
+经 initial_pose,7,6,MoveJ,HMIRobotPutDownAUVIntoCurving.pos1,保留,0.5,0.1,是,2
+经 initial_pose,8,7,MoveJ,HMIRobotPutDownAUVIntoCurving.pos2,保留,0.5,0.5,是,2
+经 initial_pose,9,8,MoveJ,HMIRobotPutDownAUVIntoCurving.pos1,保留,0.5,0.1,是,2
+经 initial_pose,10,,MoveJ,RECENTER.pos1,删除,0.5,,,
+经 initial_pose,11,,MoveJ,RECENTER.pos2,删除,0.5,,,
+经 initial_pose,12,9,MoveJ,HMIRobotCatchTrayFromAGV.observation,保留,0.5,0.5,是,2
+经 initial_pose,13,10,MoveJ,HMIRobotCatchTrayFromAGV.pos1_shifted,保留,0.5,0.1,是,2
+经 initial_pose,14,11,MoveJ,HMIRobotCatchTrayFromAGV.ik_grasp,保留,0.5,0.5,是,2
+经 initial_pose,15,12,MoveJ,HMIRobotCatchTrayFromAGV.pos1_shifted,保留,0.5,0.1,是,2
+经 initial_pose,16,,MoveJ,HMIRobotCatchTrayFromAGV.pos1,删除,0.5,,,
+经 initial_pose,17,13,MoveJ,HMIRobotPutDownTrayIntoTransferband.pos1,保留,0.5,0.1,是,2
+经 initial_pose,18,14,MoveJ,HMIRobotPutDownTrayIntoTransferband.q_pre,保留,0.5,0.1,是,2
+经 initial_pose,19,15,MoveJ,HMIRobotPutDownTrayIntoTransferband.pos2,保留,0.5,0.5,是,2
+经 initial_pose,20,16,MoveJ,HMIRobotPutDownTrayIntoTransferband.q_lift,保留,0.5,0.1,是,2
+经 initial_pose,21,17,MoveJ,HMIRobotPutDownTrayIntoTransferband.pos1,保留,0.5,0.1,是,2
+经 initial_pose,22,18,MoveJ,HMIRobotCatchAUVFromCurving.observation,保留,0.5,0.5,是,2
+经 initial_pose,23,19,MoveJ,HMIRobotCatchAUVFromCurving.pos1,保留,0.5,0.1,是,2
+经 initial_pose,24,20,MoveJ,HMIRobotCatchAUVFromCurving.ik_grasp,保留,0.5,0.5,是,2
+经 initial_pose,25,21,MoveJ,HMIRobotCatchAUVFromCurving.pos1,保留,0.5,0.1,是,2
+经 initial_pose,26,,MoveJ,HMIRobotPutDownAUVIntoAssembly.pos1,删除,0.5,,,
+经 initial_pose,27,22,MoveJ,HMIRobotPutDownAUVIntoAssembly.pos2_above,保留,0.5,0.1,是,2
+经 initial_pose,28,23,MoveL,HMIRobotPutDownAUVIntoAssembly.pos2_place,保留,0.5,0.5,是,2
+经 initial_pose,29,24,MoveL,HMIRobotPutDownAUVIntoAssembly.pos2_above,保留,0.5,0.1,是,2
+经 initial_pose,30,,MoveJ,HMIRobotPutDownAUVIntoAssembly.pos3,删除,0.5,,,
+经 initial_pose,31,25,MoveJ,HMIRobotCatchAUVFromAssembly.observation,保留,0.5,0.5,是,2
+经 initial_pose,32,26,MoveJ,HMIRobotCatchAUVFromAssembly.pos1,保留,0.5,0.1,是,2
+经 initial_pose,33,27,MoveJ,HMIRobotCatchAUVFromAssembly.ik_grasp,保留,0.5,0.5,是,2
+经 initial_pose,34,28,MoveJ,HMIRobotCatchAUVFromAssembly.pos3,保留,0.5,0.1,是,2
+经 initial_pose,35,29,MoveJ,HMIRobotPutDownAUVIntoTransferband.pos1,保留,0.5,0.1,是,2
+经 initial_pose,36,30,MoveJ,HMIRobotPutDownAUVIntoTransferband.pos2,保留,0.5,0.5,是,2
+经 initial_pose,37,31,MoveJ,HMIRobotPutDownAUVIntoTransferband.pos1,保留,0.5,0.1,是,2
+单跑 P3 · 近起步,1,1,MoveJ,HMIRobotCatchAUVFromCurving.observation,保留,0.5,0.5,是,2
+单跑 P3 · 近起步,2,2,MoveJ,HMIRobotCatchAUVFromCurving.pos1,保留,0.5,0.1,是,2
+单跑 P3 · 近起步,3,3,MoveJ,HMIRobotCatchAUVFromCurving.ik_grasp,保留,0.5,0.5,是,2
+单跑 P3 · 近起步,4,4,MoveJ,HMIRobotCatchAUVFromCurving.pos1,保留,0.5,0.1,是,2
+单跑 P3 · 近起步,5,,MoveJ,HMIRobotPutDownAUVIntoAssembly.pos1,删除,0.5,,,
+单跑 P3 · 近起步,6,5,MoveJ,HMIRobotPutDownAUVIntoAssembly.pos2_above,保留,0.5,0.1,是,2
+单跑 P3 · 近起步,7,6,MoveL,HMIRobotPutDownAUVIntoAssembly.pos2_place,保留,0.5,0.5,是,2
+单跑 P3 · 近起步,8,7,MoveL,HMIRobotPutDownAUVIntoAssembly.pos2_above,保留,0.5,0.1,是,2
+单跑 P3 · 近起步,9,8,MoveJ,HMIRobotPutDownAUVIntoAssembly.pos3,保留,0.5,0.1,是,2
+单跑 P3 · 经 initial_pose,1,1,MoveJ,initial_pose,保留,0.5,0.1,是,2
+单跑 P3 · 经 initial_pose,2,2,MoveJ,HMIRobotCatchAUVFromCurving.observation,保留,0.5,0.5,是,2
+单跑 P3 · 经 initial_pose,3,3,MoveJ,HMIRobotCatchAUVFromCurving.pos1,保留,0.5,0.1,是,2
+单跑 P3 · 经 initial_pose,4,4,MoveJ,HMIRobotCatchAUVFromCurving.ik_grasp,保留,0.5,0.5,是,2
+单跑 P3 · 经 initial_pose,5,5,MoveJ,HMIRobotCatchAUVFromCurving.pos1,保留,0.5,0.1,是,2
+单跑 P3 · 经 initial_pose,6,,MoveJ,HMIRobotPutDownAUVIntoAssembly.pos1,删除,0.5,,,
+单跑 P3 · 经 initial_pose,7,6,MoveJ,HMIRobotPutDownAUVIntoAssembly.pos2_above,保留,0.5,0.1,是,2
+单跑 P3 · 经 initial_pose,8,7,MoveL,HMIRobotPutDownAUVIntoAssembly.pos2_place,保留,0.5,0.5,是,2
+单跑 P3 · 经 initial_pose,9,8,MoveL,HMIRobotPutDownAUVIntoAssembly.pos2_above,保留,0.5,0.1,是,2
+单跑 P3 · 经 initial_pose,10,9,MoveJ,HMIRobotPutDownAUVIntoAssembly.pos3,保留,0.5,0.1,是,2

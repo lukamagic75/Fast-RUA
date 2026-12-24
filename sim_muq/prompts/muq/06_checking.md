@@ -1,0 +1,8 @@
+# 6. Checking and recovery
+
+- Always check `dry_run=True` on outer poses (`|x| > 0.30`) and check `.reached`, `.blocked`, and `g.holding` after execution. **NEVER repeat the exact same pose (`xyz, pitch, yaw`) after `NotExecuted`** (changing `speed`, `grip`, or `roll` does not change reachability) — instead adjust `z` down by 3-5 mm (`0.328..0.330` on AGV) or shift `x` 5-10 mm inward toward `x=0`.
+- If `robot.find("wrist", text)` returns empty, switch immediately to `robot.look("wrist", grid=True)` and `robot.measure(("wrist", (u, v)))` / `robot.to_world("wrist", (u, v))`.
+- If the object slips (`g.holding` is `False`), lift vertically, inspect with `robot.look("wrist")`, re-measure from a clean angle, and re-grasp once.
+- **Post-release clearance**: After `robot.gripper("open")`, ALWAYS keep the **exact same placement `yaw`** while lifting/retreating clear of the object (especially `pair_4` at `yaw=90` until `[-0.333, 0.039, 0.34]`, and `pair_3` at `yaw=180` up to `z = 0.294 m` without exceeding `z = 0.305 m`). Rotating `yaw` before clearing the object will knock it off heading.
+- **AGV tray sanity check (`pair_2`)**: If your measured target has `x < 0.28 m` or `top < 0.25 m`, it is the bare metallic AGV chassis, NOT the tray — call `robot.home()` and re-measure on the upper AGV deck (`x ≈ 0.32..0.38 m, top ≈ 0.32..0.34 m`).
+- **NEVER call `robot.home()` after releasing the object at the target station** (`robot.home()` returns to the initial pick station, not the target station). Instead, move to the target station's post-release inspection pose, `wait(25)`, call `robot.look("wrist")`, confirm the object sits cleanly on the target station, and call `finish("success", ...)`.

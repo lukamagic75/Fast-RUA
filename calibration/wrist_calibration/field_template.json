@@ -1,0 +1,49 @@
+{
+  "data_kind": "field",
+  "serial": "<D435I_SERIAL>",
+  "length_unit": "m",
+  "independent_reference_source": null,
+  "independent_T_base_board": null,
+  "observations": [
+    {
+      "id": "fit_1",
+      "split": "fit",
+      "T_base_flange": null,
+      "T_cam_board": null
+    },
+    {
+      "id": "fit_2",
+      "split": "fit",
+      "T_base_flange": null,
+      "T_cam_board": null
+    },
+    {
+      "id": "fit_3",
+      "split": "fit",
+      "T_base_flange": null,
+      "T_cam_board": null
+    },
+    {
+      "id": "check_1",
+      "split": "check",
+      "T_base_flange": null,
+      "T_cam_board": null,
+      "session": null,
+      "session_sha256": null,
+      "frame_id": null,
+      "points": [
+        {
+          "pixel_uv": null,
+          "independent_base_xyz_m": null
+        }
+      ]
+    }
+  ],
+  "site_records_to_review_manually": {
+    "table_z_m": null,
+    "reference_source": null,
+    "approved_soft_limits_source": null,
+    "approved_soft_limits_sha256": null,
+    "flange_frame_confirmation": null
+  }
+}

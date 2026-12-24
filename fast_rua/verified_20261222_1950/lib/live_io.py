@@ -4,6 +4,7 @@ import hashlib
 import http.client
 import json
 import math
+import os
 from pathlib import Path
 import threading
 import time
@@ -36,7 +37,8 @@ class DeadlineConnection(http.client.HTTPConnection):
 
 class RPC:
     def __init__(self,host,log,*,write=False,timeout=2.,motion_response_timeout=None):
-        if host!='<REDACTED_HOST>' or not 0<timeout<=2:raise ValueError('fixed host/timeout')
+        expected=os.environ.get('FR3C_HOST','<FR3C_ROBOT_IP>')
+        if host!=expected or not 0<timeout<=2:raise ValueError('fixed host/timeout')
         if motion_response_timeout is not None and (type(motion_response_timeout) not in (int,float) or not math.isfinite(motion_response_timeout) or not 0<motion_response_timeout<=122):raise ValueError('motion response timeout')
         self.host=host;self.log=log;self.write=write;self.timeout=timeout;self.motion_response_timeout=motion_response_timeout
     def call(self,method,*args):

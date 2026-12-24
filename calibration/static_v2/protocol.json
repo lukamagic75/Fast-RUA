@@ -1,0 +1,30 @@
+{
+  "round_id": "B-03-V2",
+  "variable": "native_grid_python_pixel_interface",
+  "seed_host": 42,
+  "model": "Fast-RUA-9B-SFT",
+  "vlm": "http://127.0.0.1:18090/v1",
+  "sam": "http://127.0.0.1:18300",
+  "frames": [
+    "frame_00",
+    "frame_01",
+    "frame_02"
+  ],
+  "max_turns": 4,
+  "nudges": 0,
+  "budget_s": 240,
+  "jpeg_quality": 90,
+  "step_limit": 0,
+  "first_pixel_only": true,
+  "grid": true,
+  "allow_motion": false,
+  "score_rule": {
+    "reference": "same frame B-03-P point-prompted SAM3 top1, accessed only after prediction lock",
+    "min_iou": 0.5,
+    "point_inside_reference": true,
+    "point_inside_prediction": true,
+    "only_rank": 1,
+    "depth_report_separate": true
+  },
+  "instruction": "# Task card\n\nInstruction: Locate the small quadcopter (UAV) in this real wrist picture. Select ONE pixel on the solid center of its fuselage between the rotors. Use the python tool to execute robot.find(\"wrist\", at=(u, v)) with your own pixel. Use the attached grid and the original 640x480 pixel coordinates, origin at top left, u right, v down. The first point is the only scored attempt.\n\nThis is an offline, perception-only check of one stationary RGB-D frame. The attached picture is already robot.look(\"wrist\", grid=True). SAM3 uses the original unmarked image. No motion, no controller and no simulation are available. Do not use a box or a text query. Do not move, plan a grasp or call any motion method. The check ends automatically at the first point. If no UAV is visible, finish as stuck."
+}
