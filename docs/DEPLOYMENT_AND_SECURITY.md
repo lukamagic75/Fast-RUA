@@ -25,7 +25,7 @@ ln -s "$PWD/sim_muq/prompts/muq" upstream-fast-rua/harness/prompts/muq
 
 | 原始项 | 替代环境变量 / 占位 | 涉及模块 |
 | --- | --- | --- |
-| 机械臂控制器内网 IP | `FR3C_HOST`（默认 `<FR3C_ROBOT_IP>`） | `fast_rua/*/dump_pose.py`、`fast_rua/*/lib/live_io.py`、`legacy/t005_early/quick_rua_grasp.py` |
+| 机械臂控制器内网 IP | `FR3C_HOST`（默认 `<FR3C_ROBOT_IP>`） | `fast_rua/*/dump_pose.py`、`fast_rua/*/lib/live_io.py`、`fast_rua/verified_20261226_2035/poses/20261226_202623_2f47c3a1.json`、`legacy/t005_early/quick_rua_grasp.py` |
 | 推理服务器内网 IP | `SPARK_SSH_HOST`（默认 `<SPARK_SSH_HOST>`） | `fast_rua/*/vision_link.py`、`legacy/t005_early/spark_login.py` |
 | SSH 访客与服务端用户名 | `SPARK_SSH_USER` / `SPARK_SERVER_USER` | `fast_rua/*/vision_link.py`、`spark_server/{spark_once,t005_once}.py`、`legacy/t005_early/spark_login.py` |
 | SSH ED25519 主机指纹 | `SPARK_SSH_FINGERPRINT` | `legacy/t005_early/spark_login.py` |
@@ -38,6 +38,7 @@ ln -s "$PWD/sim_muq/prompts/muq" upstream-fast-rua/harness/prompts/muq
 
 - `fast_rua/verified_20261222_1950/run_rua_p1_p4.py`（SHA256 `b3db9708e47675cb7d4397d76ef88c88a6be6c5f0458452b3fb873dce5f6a721`）仍保留对现场未脱敏版 `vision_link.py` 的摘要锁定。
 - `fast_rua/rua_lite_20261223/run_rua_p1_p4.py`（SHA256 `3befa12943d03e1203cb54b5111f8e22b9cafb1d901d539dab4fd6c8d6d6761e`）同样保留了安全锁定机制。
+- `fast_rua/verified_20261226_2035/` 中 `run_rua_p1_p4.py`（`9394b38ef2d460066a3ceb8ee9191311655af636d9f31a759f61fd5ee3553f94`）、`run_p3_202623.py`（`5501fa80bb4949ef6c2cfcc57efef5378a0154f057128b12474c46ff55e8ed29`）、`run_p1_p4_202623.py`（`b58d134cdbd31912853aac1dd344131a66b3a9bb35c1ef3af62a982dc7ccdf14`）与 `run_p1_p4_202623_demo.py`（`6b29c81061adb2defe0c255d5ba09a79020d97962467c87f5ac1fa8aac058731`）保留了原始字节与对现场未脱敏依赖（含 `poses/20261226_202623_2f47c3a1.json`）的摘要锁定。
 - `spark_server/{t005_once.py, spark_once.py, worker.py, rua_site.py}` 同样包含对现场冻结文件（如 `DEPLOY_SHA256.txt`、`worker.py`、`fr3c_real.local.json`）的摘要校验。
 
 因此，**公开仓库中的脱敏副本不能直接跳过校验用于实机部署**。如需在自有硬件环境部署，请按现场安全流程配置独立配方、硬件驱动、主机公钥及环境清单，并在完成离线回归与空载试运行后再重新生成本地锁定清单。

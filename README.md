@@ -29,6 +29,7 @@ flowchart LR
 
 | 目录 | 说明 |
 | --- | --- |
+| [fast_rua/verified_20261226_2035/](fast_rua/verified_20261226_2035/) | **真机终验通过版（2026-12-26 20:35）**：P2 完整双翼掩码过滤（`_select_p2_mask`）、`--tray-hall 275` 稳定持流、独立重示教 P3 居中落点（`run_p1_p4_202623.py` / 录屏版 `run_p1_p4_202623_demo.py` / `run_p3_202623.py`）与现场验收记录 |
 | [fast_rua/verified_20261222_1950/](fast_rua/verified_20261222_1950/) | **真机验收基线（2026-12-22 19:50）**：P1–P4 完整真机控制脚本、`lib/vision/` 协议模块、50 项离线测试源码与验收记录 |
 | [fast_rua/rua_lite_20261223/](fast_rua/rua_lite_20261223/) | **精简轨迹版（2026-12-23 RUA-Lite）**：整段减少 6 次 MoveJ 与 10.6 s 固定等待，保留 `--legacy-path` 回退、累计补丁 `CHANGES.patch`、运动学核验与离线回归测试 |
 | [spark_server/](spark_server/) | **Spark 推理服务端**：RUA1 协议层（`protocol/`）、Unix Socket 单批次接收端（`t005_once.py`、`spark_once.py`）、9B+SAM3 推理调度（`worker.py`、`rua_site.py`）及协议单测 |
@@ -56,10 +57,11 @@ flowchart LR
    bash -n sim_muq/scripts/*.sh
    ```
 
-3. 离线校验 12-22 封箱版脱敏副本与主脚本摘要：
+3. 离线校验 12-22 封箱版与 12-26 终验版脱敏归档摘要：
 
    ```sh
    (cd fast_rua/verified_20261222_1950 && shasum -a 256 -c SHA256SUMS.txt)
+   (cd fast_rua/verified_20261226_2035 && shasum -a 256 -c SHA256SUMS.txt)
    ```
 
 4. 验证 RUA-Lite 精简补丁可逐字节复原：
@@ -87,8 +89,9 @@ flowchart LR
   1. **定位**：每段采新图与实时深度；P1/P3/P4 按基座竖直高度筛选无人机顶面（P20 ±15 mm），降低斜视深度截断误差。
   2. **抓取**：结合视觉表面点与工具偏置求解抓取关节角，在接近和下探前复核图像时效与静置状态。
   3. **放置与精简路线**：RUA-Lite 默认删除冗余中转停靠（P1/P2 抓后二次回 `pos1`、P1 归中、P3 连跑 `pos1/pos3`），并将过渡点等待由 0.5 s 降至 0.1 s，完整 P1–P4 固定等待减少 **10.6 s**（35→29 次 MoveJ，保留 2 次 MoveL）。单跑 `--only p3` 保留 `AssmPlace.pos3` 撤离，`--legacy-path` 可一键回退到 12-22 封箱路线。
-- 详细对照数据与验收记录见 [ACCEPTANCE.md](fast_rua/verified_20261222_1950/ACCEPTANCE.md) 与 [DIFF.md](fast_rua/rua_lite_20261223/DIFF.md)。
-  - **已知限制（如实记录）**：12-22 封箱实测中 P1–P4 全程无人干预通过，但 P3 下降末段第三指 Hall 在松手前由 205 升至 227，未通过“无提前上升”附加判据；RUA-Lite 已完成 39 项离线测试（+ 5 个子用例）及 12,003 点运动学校验，尚待现场实机验证。
+- 详细对照数据与验收记录见 [verified_20261226_2035/ACCEPTANCE.md](fast_rua/verified_20261226_2035/ACCEPTANCE.md)、[verified_20261222_1950/ACCEPTANCE.md](fast_rua/verified_20261222_1950/ACCEPTANCE.md) 与 [DIFF.md](fast_rua/rua_lite_20261223/DIFF.md)。
+  - **2026-12-26 20:35 终验更新**：在保持冻结 `lib/recipe.json` 不变的前提下，通过独立 P3 居中示教位（`poses/20261226_202623_2f47c3a1.json`）、P2 双翼完整掩码过滤（`_select_p2_mask`，现场自动拒掉 `36,129 px` 缺翼候选并选中 `58,961 px` 完整双翼）与 `--tray-hall 275`，实现四段全部准确落位（309.056 s，四段 F1/F3 持流中位数均为 `198/198 mA`；验收轮含 P3 下放前一次人工确认，另归档无停顿录屏版 `run_p1_p4_202623_demo.py`）。
+  - **历史基线限制（如实记录）**：12-22 封箱实测中 P1–P4 全程无人干预通过，但 P3 下降末段第三指 Hall 在松手前由 205 升至 227，未通过“无提前上升”附加判据。
 
 ### 2. Spark 服务端与 RUA1 协议
 

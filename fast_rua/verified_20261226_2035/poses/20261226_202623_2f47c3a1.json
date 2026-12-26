@@ -1,0 +1,55 @@
+{
+  "schema": "T005_POSE_V1",
+  "utc": "2026-12-26T12:26:23.833+00:00",
+  "host": "<FR3C_ROBOT_IP>",
+  "profile": "field_20261029_954",
+  "layout": "64aeb5cee8de23c9ef000f6a40551300ab788bc4711f867a8e592ef264a61a78",
+  "jt_cur_pos": [
+    46.674461364746094,
+    -104.76217651367188,
+    -47.8284797668457,
+    -123.18959045410156,
+    89.12370300292969,
+    -53.057437896728516
+  ],
+  "tl_cur_pos": [
+    333.1769104003906,
+    202.35708618164062,
+    411.48773193359375,
+    175.8207550048828,
+    4.091468811035156,
+    9.626791954040527
+  ],
+  "units": [
+    "deg",
+    "mm,deg"
+  ],
+  "flags": {
+    "main_code": 0,
+    "sub_code": 0,
+    "EmergencyStop": 0,
+    "collisionState": 0,
+    "safety_stop0_state": 0,
+    "safety_stop1_state": 0,
+    "tool": 0,
+    "user": 0,
+    "robot_state": 1,
+    "motion_done": 1,
+    "mc_queue_len": 0,
+    "program_state": 1,
+    "robot_mode": 1,
+    "rbtEnableState": 1
+  },
+  "frame_cnt": 178,
+  "receive_ns": 361447027180300,
+  "receive_batches": 64,
+  "window_ns": 513155200,
+  "increments": {
+    "1": 3,
+    "2": 60
+  },
+  "counter_loss_free_verified": false,
+  "max_joint_span_deg": 0.00043487548828125,
+  "stationary_ok": true,
+  "motion_write_count": 0
+}
